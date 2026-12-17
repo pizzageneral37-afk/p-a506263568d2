@@ -1,406 +1,391 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-brand="otg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Renew your plan</title>
-<link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="brands/otg.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>On the Go, Renew flow v3 (Strimplay player)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<script src="brand.js"></script>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--page);color:#fff}
-body{font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.scr{display:none;min-height:100vh;min-height:100dvh;position:relative;flex-direction:column}
-.scr.on{display:flex}
-/* header, as in the player: h-15 px-8 (md:px-4) */
-.ph{position:relative;z-index:20;height:60px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;flex:none}
-.ph .logo{height:28px;width:auto;display:block}
-.ph-r{display:flex;align-items:center;gap:16px}
-.ph .ic{display:flex}
-.ph .ml{font-size:12px;font-weight:500;letter-spacing:.02em}
-.ph .ml.dim{opacity:.4}
-.ph .vd{width:1px;height:20px;background:#ffffff26}
-.ph .lang{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:var(--r-sm);background:var(--menu-btn);border:1px solid var(--input-line);font-size:13px;font-weight:500}
-.ph .dots{width:32px;height:32px;border-radius:var(--r-sm);background:var(--menu-btn);display:grid;place-items:center}
-.so{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r-sm);background:var(--menu-btn);border:1px solid var(--input-line);font-size:13px;font-weight:500}
-.so:hover{background:#ffffff0a}
-/* player page content */
-.pg{flex:1;padding:12px 32px 32px;position:relative}
-.pt{margin:0;font-size:32px;font-weight:500;line-height:1.3}
-.ct{margin:150px 0 12px;font-size:16px;font-weight:600}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cats span{position:relative;aspect-ratio:326/160;border-radius:var(--r-lg);background-size:cover;background-position:center;overflow:hidden;display:grid;place-items:center}
-.cats span::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0,#3a0d0466 60%,#5a14047a)}
-.cats b{position:relative;font-size:20px;font-weight:600;text-shadow:0 2px 8px #0008}
-.locked .pg{filter:blur(1px)}
-/* player modal: bg-modal-filter + rounded-3xl p-8 */
-.mf{position:absolute;inset:0;z-index:30;background:var(--modal-filter);display:flex;align-items:center;justify-content:center;padding:16px}
-.md{width:100%;max-width:520px;background:var(--black);border:1px solid #ffffff14;border-radius:var(--r-xl);padding:32px}
-.md h3{margin:0;font-size:30px;font-weight:600;line-height:1.25;text-align:center}
-.md p.tx{margin:12px 0 0;font-size:16px;text-align:center;color:#fff}
-.md .ctl{display:grid;gap:12px;margin-top:24px}
-.md .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.auto{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:12px;color:var(--gray)}
-.auto .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #22c55e33;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px #22c55e00}}
-.note{display:none;margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--block);font-size:13px;color:var(--gray-2);text-align:center}
-.note.on{display:block}
-.note a,.lnk{color:var(--primary);font-weight:600}
-.note a:hover,.lnk:hover{text-decoration:underline}
-/* buttons, from the player */
-.btn{appearance:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;padding:0 24px;border-radius:var(--r-sm);font-size:14px;font-weight:600;color:#fff}
-.btn-p{background:var(--grad)}
-.btn-p:hover{filter:brightness(1.08)}
-.btn-2{background:var(--btn2);border:1px solid var(--btn2-line);border-radius:var(--r-md)}
-.btn-2:hover{background:#ffffff26}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+a{color:var(--accent-text);text-decoration:none}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+/* player shell */
+.app{display:flex;min-height:100vh}
+.rail{width:52px;flex:none;background:var(--surface);display:flex;flex-direction:column;align-items:center;padding:12px 0 10px;gap:6px;position:sticky;top:0;height:100vh}
+.rail .logo{width:44px;height:28px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.rail .logo img{width:40px}
+.rail .av{width:28px;height:28px;border-radius:50%;background:#5b9cf5;display:flex;align-items:center;justify-content:center;color:#0b0d11;margin-bottom:6px}
+.rail .av svg{width:18px;height:18px;stroke-width:2.4}
+.rail .nav{position:relative;width:36px;height:32px;display:flex;align-items:center;justify-content:center;color:#c9ced6;border-radius:8px}
+.rail .nav.on{color:var(--accent-text)}
+.rail .nav .lk{position:absolute;right:5px;bottom:5px;width:9px;height:9px;color:var(--faint);stroke-width:2.6}
+.rail .sp{flex:1}
+.rail .app-ic{width:22px;height:22px;border-radius:5px;margin-bottom:10px}
+.rail .clock{font-size:11px;font-weight:700;margin-top:6px}
+.rail hr{width:40px;border:0;border-top:1px solid var(--line);margin:4px 0}
+.main{flex:1;min-width:0;position:relative}
+.chat{position:fixed;right:18px;bottom:16px;width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 14px rgba(47,111,235,.35);z-index:30}
+.chat svg{width:18px;height:18px}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-btn);font-weight:700;font-size:13px;width:100%;transition:background .15s}
+.btn svg{width:15px;height:15px}
+.btn.pri{background:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-hover)}
+.btn.sec{background:var(--surface-2)}.btn.sec:hover{background:var(--surface-3)}
+.btn.out{border:1px solid var(--surface-2)}.btn.out:hover{background:var(--surface)}
+.btn.big{height:52px;font-size:15px;border-radius:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:700}
+.pill svg{width:10px;height:10px;stroke-width:2.6}
+.pill.info{background:var(--accent-soft);color:var(--accent-text)}
+.pill.bad{background:var(--danger-soft);color:var(--danger)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+/* home */
+.home{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 32px}
+.home .col{width:100%;max-width:600px}
+.home h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:12px 0 8px}
+.home .lead{color:var(--muted);font-size:13.5px;max-width:470px;margin-bottom:22px}
+.plan{position:relative;background:var(--surface);border:2px solid transparent;color:var(--text);transition:border-color .15s,background .15s}
+.plan:hover{border-color:var(--surface-3)}
+.plan.sel{border-color:var(--accent);background:var(--accent-soft)}
+.plan .u{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
+.plan .p{font-size:16px;font-weight:800;margin-top:14px}
+.plan .pd{font-size:11.5px;color:var(--muted)}
+.plan .tag{position:absolute;top:-10px;left:12px;height:20px;padding:0 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center}
+.plan .rad{position:absolute;top:14px;right:12px;width:18px;height:18px;border-radius:50%;border:2px solid var(--surface-3);display:flex;align-items:center;justify-content:center}
+.plan.sel .rad{border-color:var(--accent);background:var(--accent)}
+.plan.sel .rad svg{width:11px;height:11px;stroke:#fff;stroke-width:3.4}
+.plan:not(.sel) .rad svg{display:none}
+.cta{margin-top:18px}
+.trust{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin:10px 0 18px;justify-content:center}
+.trust svg{width:14px;height:14px;color:var(--ok)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more{display:block;text-align:center;margin-top:16px;font-size:12px}
+/* modal */
+.ov{position:fixed;inset:0;background:var(--overlay);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal{width:100%;max-width:380px;background:var(--surface);border-radius:var(--r-modal);padding:22px 24px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.modal p{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.modal .stack{display:flex;flex-direction:column;gap:8px}
+.modal .ic{width:44px;height:44px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.modal .ic svg{width:22px;height:22px}
+.note{display:flex;gap:8px;align-items:flex-start;text-align:left;background:var(--warn-soft);border-radius:6px;padding:8px 10px;font-size:11.5px;color:var(--text);margin:-4px 0 16px}
+.note svg{width:14px;height:14px;color:var(--warn);margin-top:1px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin:-6px 0 16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent-text);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.spin{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface-2);border-top-color:var(--accent);animation:sp 0.9s linear infinite;margin:0 auto 14px}
 @keyframes sp{to{transform:rotate(360deg)}}
-/* auth layout (as on the player's sign-in): form column + picture */
-.auth{flex:1;display:flex;gap:24px;padding:0 32px 32px}
-.auth-col{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:40px}
-.auth-in{width:100%;max-width:480px;display:flex;flex-direction:column}
-.auth-pic{flex:1;border-radius:16px;background:url(assets/img/auth-pic.jpg) center/cover;position:relative;overflow:hidden;min-height:560px}
-.auth-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#3a0a1a66)}
-.prog{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
-.prog .bars{display:flex;gap:4px;width:120px}
-.prog .bars i{flex:1;height:3px;border-radius:2px;background:#ffffff26}
-.prog .bars i.on{background:var(--grad)}
-.prog span{font-size:12px;color:var(--gray)}
-h1.t{margin:0;font-size:28px;font-weight:600;line-height:1.5;text-align:center}
-p.sub{margin:4px 0 0;font-size:13px;color:var(--gray);text-align:center}
-.back{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin:0 0 8px -2px;padding:4px 2px;border:0;background:none;color:var(--gray-2);font-size:13px;font-weight:500;cursor:pointer}
-.back:hover{color:#fff}
-.fld{margin-top:24px}
-.fld>span{display:block;font-size:12px;color:var(--white-60);margin-bottom:8px}
-.box{display:block;border:1px solid var(--input-line);border-radius:var(--r-sm);background:var(--input);padding:11px 16px}
-.box input{display:block;width:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:20px;outline:none}
-.box input::placeholder{color:#ffffff59}
-.box:focus-within{border-color:var(--primary)}
-.fld .err{display:none;margin-top:6px;font-size:12px;color:#ef4444}
-.fld.bad .box{border-color:#ef4444}
-.fld.bad .err{display:block}
-.box.money{display:flex;align-items:center;gap:6px}
-.money i{font-style:normal;color:var(--white-60);font-size:14px}
-.cta{margin-top:24px}
-.plans{margin-top:24px}
-.alt{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 16px;border-radius:var(--r-lg);border:1px dashed #ffffff26;background:transparent;cursor:pointer;text-align:left}
-.alt:hover{background:#ffffff0a}
-.alt .wi{flex:none;width:36px;height:36px;border-radius:var(--r-md);background:var(--block-2);display:grid;place-items:center}
-.alt b{display:block;font-size:14px;font-weight:600}
-.alt small{display:block;font-size:12px;color:var(--white-60)}
-.alt .ch{margin-left:auto;opacity:.6}
-.legal{margin-top:24px;display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--gray-2)}
-.legal a{text-decoration:underline;text-underline-offset:2px}
-.legal a:hover{color:#fff}
-.amts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.amt{appearance:none;cursor:pointer;text-align:left;padding:12px 14px;border-radius:var(--r-lg);border:1px solid transparent;background:var(--block)}
-.amt b{display:block;font-size:20px;font-weight:600}
-.amt small{font-size:12px;color:var(--white-60)}
-.amt.sel{border-color:var(--primary)}
-/* account-style card (Membership & Billing) */
-.card{margin-top:24px;background:var(--block);border-radius:var(--r-lg);padding:20px 16px}
-.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.card-h p{margin:0;font-size:20px;font-weight:600}
-.card-h button{border:0;background:none;padding:0;cursor:pointer;color:var(--primary);font-size:13px;font-weight:600}
-.card-h button:hover{text-decoration:underline}
-.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0}
-.kv span{color:var(--white-60);font-weight:500}
-.kv b{font-weight:600;text-align:right}
-.kv.tot{margin-top:6px;padding-top:12px;border-top:1px solid #ffffff14}
-.kv.tot b{font-size:20px}
-.xpay{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.xb{position:relative;appearance:none;border:0;cursor:pointer;height:48px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 #ffffff33,inset 0 -2px 0 #0000004d}
-.xb .mk{display:flex}.xb .mk svg{display:block;height:var(--mh);width:auto}
-.xb-ap{background:#000;border:1px solid #ffffff33}
-.xb-gp{background:#fff;color:#3c4043}
-.xb-ca{background:#00d64f;color:#000}
-.xb-cr{background:var(--grad)}
-.xb .bd{position:absolute;top:-8px;right:8px;padding:1px 7px;border-radius:var(--r-sm);background:#fff;color:#dd1545;font-size:11px;font-weight:700;line-height:1.5}
-.xb:hover{filter:brightness(1.06)}
-.sec{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:12px;color:var(--gray)}
-.big{text-align:center}
-.big .amt2{font-size:40px;font-weight:600;line-height:1.2}
-.big .was{font-size:18px;color:var(--white-60);text-decoration:line-through;margin-right:8px;font-weight:500}
-.big .for{margin-top:4px;font-size:13px;color:var(--gray)}
-.paybtn{margin-top:16px;height:48px}
-.paybtn .mk svg{height:22px}
-.proc{display:none;flex-direction:column;align-items:center;gap:10px;margin-top:20px;font-size:13px;color:var(--gray)}
-.proc.on{display:flex}
-.proc .spin{width:28px;height:28px;color:var(--primary);border-width:3px}
-.st-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px}
-.st-ic.no{background:#ef444426}
-.st-ic.ok{background:var(--grad)}
-.res .ctl{display:grid;gap:12px;margin-top:24px}
-.help{margin-top:16px;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:var(--r-lg);background:var(--block);font-size:13px;color:var(--gray-2)}
-.help .cb{flex:none;width:36px;height:36px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
-.help b{color:#fff;font-weight:600}
-.toast{position:absolute;top:72px;left:50%;transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r-md);background:var(--block);border:1px solid #ffffff1f;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 10px 30px #0008}
-.toast.on{display:flex}
-.toast i{width:18px;height:18px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
-/* chat launcher, as on the player */
-.chat{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:16px 16px 4px 16px;background:var(--primary);border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0007}
-.dev{position:fixed;left:12px;bottom:12px;z-index:60;font-size:13px}
-.dev>button{border:1px solid #ffffff26;background:var(--block);color:#fff;border-radius:var(--r-sm);padding:6px 12px;cursor:pointer;font-weight:500}
-.dev .m{display:none;position:absolute;left:0;bottom:38px;width:240px;padding:8px;border-radius:var(--r-md);background:#151216f2;border:1px solid #ffffff1a}
-.dev.open .m{display:block}
-.dev .m a{display:block;padding:7px 10px;border-radius:var(--r-sm)}
-.dev .m a:hover{background:#ffffff0a}
-.dev .m label{display:flex;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid #ffffff1a;margin-top:6px}
-body.clean .dev{display:none}
-/* mobile: md:px-4, auth picture becomes a filtered background like the sign-in page */
-@media (max-width:899px){
-  .ph{padding:0 16px}
-  .ph .lang span,.ph .lang svg:last-child{display:none}
-  .ph .lang{padding:0 10px}
-  .ph-r{gap:12px}
-  .pg{padding:8px 16px 24px}
-  .ct{margin-top:40px}
-  .cats{grid-template-columns:1fr 1fr}
-  .auth{padding:0 16px 24px;position:static}
-  .auth-pic{position:absolute;inset:0;z-index:0;border-radius:0;min-height:0}
-  .auth-pic::after{background:var(--filter)}
-  .auth-col{position:relative;z-index:1;padding-top:16px}
-  .md{padding:24px 20px}
-  .md h3{font-size:24px}
-  .chat{width:52px;height:52px}
+/* pay frame (no rail, like /pay) */
+.pay{min-height:100vh;padding:18px 24px 40px}
+.pay .top{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;margin-bottom:14px}
+.pay .top button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.frame{max-width:820px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;border-radius:var(--r-card);overflow:hidden;min-height:600px}
+.side{background:var(--surface-2);padding:18px 16px;display:flex;flex-direction:column}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--muted);font-size:12.5px}
+.step b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;border:1.5px solid transparent;color:var(--muted)}
+.step.on{color:var(--text)} .step.on b{border-color:var(--accent-text);color:var(--text)}
+.step.dn b{background:var(--accent);color:#fff}
+.step.dn b svg{width:12px;height:12px;stroke-width:3.4}
+.step.x b{background:var(--danger-soft);color:var(--danger)}
+.step.x b svg{width:12px;height:12px;stroke-width:3.4}
+.sum{margin-top:auto;padding-top:20px}
+.sum .k{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sum .plname{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13.5px;margin:2px 0 12px}
+.sum .plname a{font-size:12px;font-weight:600}
+.sum .tot{font-size:24px;font-weight:800;margin-bottom:12px}
+.promo{font-size:12px}
+.promo .f{display:flex;gap:6px;margin-top:8px}
+.promo input{flex:1;min-width:0;height:34px;border-radius:6px;border:1px solid var(--surface-3);background:var(--bg);color:var(--text);padding:0 10px;font:inherit}
+.promo .btn{width:auto;height:34px;background:var(--bg)}
+.body{background:var(--surface);padding:20px 22px}
+.body h2{font-size:17px;font-weight:700;margin-bottom:4px}
+.body .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.grp{font-size:11px;font-weight:700;color:var(--muted);margin:16px 0 4px}
+.m{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 10px;border-radius:8px}
+.m:hover{background:var(--surface-2)}
+.m .mi{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.m .mi img{width:26px;height:26px;border-radius:6px}
+.m .mi svg{width:20px;height:20px}
+.m .t{flex:1;min-width:0}
+.m .t div{font-size:13px;font-weight:500}
+.m .t small{display:block;font-size:11px;color:var(--muted)}
+.m .ch{color:var(--muted)}
+.m+.m{border-top:1px solid var(--line);border-radius:0}
+.m+.m:hover{border-radius:8px}
+.cx{margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.cx>.m{border-radius:8px}
+.cx .list{padding:0 4px 4px}
+.icons{display:flex;margin-right:4px}
+.icons img{width:20px;height:20px;border-radius:50%;margin-left:-5px;border:2px solid var(--surface)}
+.center{display:flex;flex-direction:column;align-items:flex-start;max-width:440px;padding-top:28px}
+.center .bigic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.center .bigic svg{width:26px;height:26px}
+.center h2{font-size:22px;font-weight:800;margin-bottom:6px}
+.center p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.status{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;padding:12px 14px;width:100%;margin-bottom:16px}
+.status b{display:block;font-size:13px}
+.status span{font-size:12px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:8px;width:100%}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:10px;background:var(--surface-2)}
+.opt:hover{background:var(--surface-3)}
+.opt.pri{background:var(--accent)} .opt.pri:hover{background:var(--accent-hover)} .opt.pri small{color:#dbe6ff}
+.opt .oi{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex:none}
+.opt .oi svg{width:16px;height:16px}
+.opt b{display:block;font-size:13.5px} .opt small{font-size:11.5px;color:var(--muted)}
+.opt .t{flex:1}
+.receipt{width:100%;background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:18px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12.5px}
+.receipt .k{color:var(--muted)} .receipt .v{text-align:right;font-weight:600}
+.small{font-size:12px;margin-top:12px;color:var(--muted)}
+/* settings / billing */
+.set{display:flex;min-height:100vh}
+.subnav{width:180px;flex:none;padding:22px 14px;display:flex;flex-direction:column}
+.subnav .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:0 6px 8px}
+.subnav .q{width:32px;height:32px;border-radius:50%;background:#5b9cf5;color:#0b0d11;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 6px 18px}
+.subnav a{display:flex;align-items:center;gap:9px;color:var(--text);font-size:12.5px;padding:9px 10px;border-radius:8px;margin-bottom:2px}
+.subnav a svg{width:14px;height:14px}
+.subnav a.on{background:var(--surface-2);color:var(--accent-text);box-shadow:inset 2px 0 0 var(--accent-text)}
+.subnav .lo{margin-top:auto;background:var(--surface);color:var(--danger)}
+.bill{flex:1;padding:22px 26px 40px;min-width:0}
+.bill h1{font-size:22px;font-weight:700}
+.bill .hsub{color:var(--muted);font-size:12.5px;margin:2px 0 18px}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:10px;align-items:start}
+.card{background:var(--surface);border-radius:var(--r-card);padding:14px 16px}
+.card+.card{margin-top:10px}
+.card .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.card h4{font-size:13px;font-weight:700}
+.hero{border:1px solid var(--accent-line);background:linear-gradient(0deg,var(--surface),var(--surface))}
+.hero .ttl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:3px 0 2px}
+.prow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.prow .n{font-weight:700;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.prow .n .pill{height:18px;font-size:10px}
+.prow .pp{font-size:11px;color:var(--muted)}
+.prow .btn{width:auto;height:30px;font-size:12px;padding:0 12px}
+.prow .btn.dis{background:var(--surface-2);color:var(--faint);cursor:not-allowed}
+.prow.sel{background:var(--accent-soft);margin:0 -10px;padding:9px 10px;border-radius:8px;border-top-color:transparent}
+.wal{display:flex;justify-content:space-between;align-items:center}
+.wal .amt{font-size:22px;font-weight:800}
+.wal .btn{width:auto;height:34px}
+.tg{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.tg .sw{width:30px;height:18px;border-radius:999px;background:var(--surface-3);position:relative}
+.tg .sw:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.cust{display:flex;justify-content:space-between;align-items:center}
+/* screen picker */
+.picker{position:fixed;left:62px;bottom:14px;z-index:40;font-size:12px}
+.picker>button{background:#2a2f39;border:1px solid #39404c;padding:7px 12px;border-radius:999px;font-weight:600}
+.picker .menu{position:absolute;bottom:40px;left:0;background:#1a1e25;border:1px solid #39404c;border-radius:10px;padding:6px;width:270px;display:none}
+.picker.open .menu{display:block}
+.picker .menu button{display:block;width:100%;text-align:left;padding:7px 9px;border-radius:6px}
+.picker .menu button:hover{background:#262c36}
+.picker .menu hr{border:0;border-top:1px solid #39404c;margin:5px 0}
+.clean .picker{display:none}
+@media (prefers-reduced-motion:reduce){.dot,.spin{animation:none}}
+/* mobile */
+@media (max-width:760px){
+  .app{flex-direction:column}
+  .rail{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:56px;flex-direction:row;justify-content:space-around;padding:0 8px;z-index:25;border-top:1px solid var(--line)}
+  .rail .logo,.rail .sp,.rail .clock,.rail hr,.rail .app-ic,.rail .av{display:none}
+  .main{padding-bottom:56px}
+  .mtop{display:flex!important}
+  .home .pill.info{display:none}
+  .home{align-items:flex-start;padding:16px 16px 90px;min-height:auto}
+  .home h1{font-size:26px}
+  .plans.tile{grid-template-columns:1fr 1fr;gap:12px}
+  .row2{grid-template-columns:1fr}
+  .chat{bottom:68px}
+  .picker{left:10px;bottom:68px}
+  .pay{padding:12px 12px 40px}
+  .frame{grid-template-columns:1fr;min-height:0}
+  .side{padding:12px 14px}
+  .steps{flex-direction:row;gap:16px}
+  .sum{margin-top:12px;padding-top:12px;border-top:1px solid var(--surface-3)}
+  .sum .tot{font-size:20px;margin-bottom:8px}
+  .body{padding:16px 12px}
+  .center{padding-top:8px}
+  .set{flex-direction:column}
+  .subnav{display:none}
+  .bill{padding:16px 14px 90px}
+  .cols{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr auto}
+  .prow .btn.dis{display:none}
 }
-@media (min-width:1800px){html{zoom:1.4}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.mtop{display:none;align-items:center;justify-content:space-between;padding:12px 16px 0}
+.mtop img{width:72px}
 </style>
 </head>
 <body>
-
-<section class="scr" id="s-expired" data-label="Expired, Already paid">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <div class="ph-r">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
-      <span class="ml dim">MY LIST</span>
-      <span class="vd"></span>
-      <span class="lang"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      <span class="dots"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
-    </div>
-  </header>
-  <div class="locked" style="flex:1;display:flex;flex-direction:column"><div class="pg"><h1 class="pt">Homepage</h1>
-      <h4 class="ct">Categories</h4>
-      <div class="cats">
-        <span style="background-image:url(assets/img/cat-tv-shows.jpg)"><b>TV Shows</b></span>
-        <span style="background-image:url(assets/img/cat-live-tv.jpg)"><b>Live TV</b></span>
-        <span style="background-image:url(assets/img/cat-sports-vod.jpg)"><b>Sports VOD</b></span>
-        <span style="background-image:url(assets/img/cat-movies.jpg)"><b>Movies</b></span>
-      </div></div></div>
-  <div class="mf"><div class="md" role="dialog" aria-labelledby="xpT">
-    <h3 id="xpT">You don't have an active subscription yet</h3>
-    <p class="tx">Renew to unlock live TV, movies and series on this account.</p>
-    <div class="ctl">
-      <button class="btn btn-p" data-go="email">Renew</button>
-      <div class="two"><button class="btn btn-2" id="trailers">Watch trailers</button><button class="btn btn-2" id="paidBtn"><span>Already paid</span></button></div>
-    </div>
-    <div class="note" id="paidNote">We haven't received your payment yet. If you just paid, it can take a few minutes, and this screen unlocks by itself once it lands. Still waiting? <a href="#" data-chat>Chat with support</a></div>
-    <div class="auto"><span class="dot"></span><span>We check for your payment automatically.</span></div>
-  </div></div>
-</section>
-
-<section class="scr" id="s-email" data-label="Step 1, Email">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><div class="prog"><div class="bars"><i class="on"></i><i></i><i></i></div><span>Step 1 of 3</span></div>
-    <h1 class="t">Renew your plan</h1>
-    <p class="sub">Enter your email. We'll send your receipt and plan updates there.</p>
-    <form id="emailForm" novalidate>
-      <label class="fld" id="emailField"><span>Your Email</span><span class="box"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com"></span><span class="err">Enter a valid email, like name@email.com</span></label>
-      <button class="btn btn-p cta" type="submit">Continue</button>
-    </form></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-plans" data-label="Step 2, Plans">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><div class="prog"><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><span>Step 2 of 3</span></div>
-    <h1 class="t">Choose your plan</h1>
-    <p class="sub" data-planline></p>
-    <div class="plans" id="plans" role="radiogroup" aria-label="Plans"></div>
-    <button class="alt" data-go="wallet"><span class="wi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff5a13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/></svg></span><span><b>Top up your wallet instead</b><small>Add funds now and pay for plans from your balance.</small></span><svg class="ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button class="btn btn-p cta" id="planGo">Continue</button>
-    <nav class="legal"><a data-terms target="_blank" rel="noopener">Terms of Use</a><a data-privacy target="_blank" rel="noopener">Privacy Policy</a></nav></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-wallet" data-label="Step 2, Wallet top-up">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><div class="prog"><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><span>Step 2 of 3</span></div>
-    <button class="back" data-go="plans"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Plans</button>
-    <h1 class="t">Top up your wallet</h1>
-    <p class="sub">Pick an amount that covers a plan, or enter your own.</p>
-    <div class="amts" id="amts"></div>
-    <label class="fld"><span>Other amount</span><span class="box money"><i>$</i><input id="amtIn" inputmode="decimal" placeholder="Enter amount"></span></label>
-    <button class="btn btn-p cta" id="walletGo">Continue</button>
-    <nav class="legal"><a data-terms target="_blank" rel="noopener">Terms of Use</a><a data-privacy target="_blank" rel="noopener">Privacy Policy</a></nav></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-pay" data-label="Step 3, How do you want to pay">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><div class="prog"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div><span>Step 3 of 3</span></div>
-    <button class="back" id="payBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span>Plans</span></button>
-    <h1 class="t">How do you want to pay?</h1>
-    <div class="card" id="sum"></div>
-    <div class="xpay" id="xpay" role="group" aria-label="Payment method"></div>
-    <p class="sec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-processor></span></p></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-confirm" data-label="Payment">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><button class="back" data-go="pay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Change payment method</button>
-    <h1 class="t">Confirm and pay</h1>
-    <div class="card big"><div class="amt2" id="cfAmt"></div><div class="for" id="cfFor"></div></div>
-    <button class="btn xb paybtn" id="cfBtn"></button>
-    <div class="proc" id="proc" role="status"><span class="spin"></span><span>Confirming your payment</span></div>
-    <p class="sec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-processor></span></p></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-failed" data-label="Payment failed (proposal)">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <a class="so" href="#" data-signout><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4106b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Sign Out</span></a>
-  </header>
-  <div class="auth"><div class="auth-col"><div class="auth-in"><div class="res">
-    <div class="st-ic no"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></div>
-    <h1 class="t">Your payment didn't go through</h1>
-    <p class="sub" id="flWhy"></p>
-    <div class="card" id="flSum"></div>
-    <div class="ctl"><button class="btn btn-p" id="flRetry"></button><button class="btn btn-2" data-go="pay">Pay another way</button></div>
-    <div class="help"><span class="cb"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="12" rx="4"/><rect x="7" y="9" width="10" height="1.8" rx=".9" fill="#ff5a13"/><rect x="7" y="12" width="6" height="1.8" rx=".9" fill="#ff5a13"/></svg></span><span><b>Still not working?</b> Our team can send you a secure payment link in chat. <a href="#" class="lnk" data-chat>Chat with support</a></span></div>
-  </div></div></div><div class="auth-pic" aria-hidden="true"></div></div>
-</section>
-
-<section class="scr" id="s-success" data-label="Success, back in the player">
-  <header class="ph">
-    <a class="brand"><img class="logo" data-logo alt=""></a>
-    <div class="ph-r">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
-      <span class="ml">MY LIST</span>
-      <span class="vd"></span>
-      <span class="lang"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      <span class="dots"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
-    </div>
-  </header>
-  <div class="pg" id="okPg"><h1 class="pt">Homepage</h1>
-      <h4 class="ct">Categories</h4>
-      <div class="cats">
-        <span style="background-image:url(assets/img/cat-tv-shows.jpg)"><b>TV Shows</b></span>
-        <span style="background-image:url(assets/img/cat-live-tv.jpg)"><b>Live TV</b></span>
-        <span style="background-image:url(assets/img/cat-sports-vod.jpg)"><b>Sports VOD</b></span>
-        <span style="background-image:url(assets/img/cat-movies.jpg)"><b>Movies</b></span>
-      </div></div>
-  <div class="toast" id="toast"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span id="toastT"></span></div>
-  <div class="mf" id="okMf"><div class="md" role="dialog" aria-labelledby="okT">
-    <div class="st-ic ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h3 id="okT">You're all set</h3>
-    <p class="tx" id="okP"></p>
-    <div class="card" id="okSum" style="margin-top:20px"></div>
-    <div class="ctl"><button class="btn btn-p" id="watch">Start watching</button></div>
-  </div></div>
-</section>
-
-<button class="chat" data-chat aria-label="Chat with support"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="12" rx="4"/><rect x="7" y="9" width="10" height="1.8" rx=".9" fill="#ff5a13"/><rect x="7" y="12" width="6" height="1.8" rx=".9" fill="#ff5a13"/></svg></button>
-<div class="dev" id="dev"><button type="button" id="devBtn">All screens</button><div class="m" id="devM"></div></div>
-
-<script src="brands/otg.js"></script>
+<div id="root"></div>
+<div class="picker" id="picker"><div class="menu" id="menu"></div><button onclick="this.parentNode.classList.toggle('open')">All screens</button></div>
 <script>
-(function(){
-const B=window.BRAND,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P=new URLSearchParams(location.search);
-if(P.has('clean'))document.body.classList.add('clean');
-const st={email:'',plan:B.plans.find(p=>p.preselect)||B.plans[0],mode:'plan',amount:null,method:B.pay[0],fail:P.has('fail'),tries:0};
-const money=n=>'$'+n.toFixed(2);
-const fmtDate=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-const today=P.get('today')?new Date(P.get('today')+'T12:00:00'):new Date();
-const endDate=days=>{const d=new Date(today);d.setDate(d.getDate()+days);return d;};
-$$('[data-logo]').forEach(i=>{i.src=B.logo;i.alt=B.name;});
-$$('[data-terms]').forEach(a=>a.href=B.terms);$$('[data-privacy]').forEach(a=>a.href=B.privacy);
-$$('[data-planline]').forEach(e=>e.textContent=B.planLine);$$('[data-processor]').forEach(e=>e.textContent=B.processor);
-const plansEl=$('#plans');plansEl.classList.add(B.cardStyle);
-B.plans.forEach(p=>{const l=document.createElement('label');l.className='plan';l.dataset.id=p.id;
- l.innerHTML='<input type="radio" name="plan" value="'+p.id+'">'+(p.tag?'<span class="p-tag">'+p.tag+'</span>':'')
- +'<div class="pl-row"><span class="p-name">'+p.name+'</span><span class="p-price">'+money(p.price)+'</span></div>'
- +'<div class="pl-row p-sub"><span>'+p.days+' days'+(p.save?' <span class="p-save">Save '+p.save+'%</span>':'')+'</span>'+(p.note?'<span>'+p.note+'</span>':'')+'</div>'
- +'<div class="p-bar" aria-hidden="true"><i style="width:'+(p.days/365*100).toFixed(2)+'%"></i>'+Array.from({length:11},(_,k)=>'<b style="left:calc('+((k+1)*100/12).toFixed(3)+'% - 1px)"></b>').join('')+'</div>';
- l.querySelector('input').addEventListener('change',()=>{st.plan=p;st.mode='plan';markPlan();});plansEl.appendChild(l);});
-function markPlan(){$$('#plans .plan').forEach(l=>{const on=l.dataset.id===st.plan.id;l.classList.toggle('sel',on);l.querySelector('input').checked=on;});$('#planGo').textContent='Continue with '+st.plan.name+', '+money(st.plan.price);}
-markPlan();$('#planGo').onclick=()=>{st.mode='plan';go('pay');};
-const amtsEl=$('#amts');
-B.plans.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='amt';b.dataset.v=p.price;b.innerHTML='<b>'+money(p.price)+'</b><small>Covers '+p.days+' days</small>';b.onclick=()=>{st.amount=p.price;$('#amtIn').value='';markAmt();};amtsEl.appendChild(b);});
-$('#amtIn').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(/[^0-9.]/g,''));st.amount=v>0?Math.round(v*100)/100:null;markAmt();});
-function markAmt(){$$('.amt').forEach(b=>b.classList.toggle('sel',!$('#amtIn').value&&+b.dataset.v===st.amount));const g=$('#walletGo');g.disabled=!st.amount;g.textContent=st.amount?'Continue with '+money(st.amount):'Continue';}
-st.amount=st.plan.price;markAmt();$('#walletGo').onclick=()=>{if(!st.amount)return;st.mode='wallet';go('pay');};
-const xp=$('#xpay');
-B.pay.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='xb '+m.cls;b.setAttribute('aria-label',m.label+(m.badge?', '+m.badge:''));
- b.innerHTML='<span class="mk" style="--mh:'+(m.markH-2)+'px">'+m.svg+'</span>'+(m.text?'<span>'+m.text+'</span>':'')+(m.badge?'<span class="bd">'+m.badge+'</span>':'');b.onclick=()=>{st.method=m;go('confirm');};xp.appendChild(b);});
-const total=()=>st.mode==='plan'?st.plan.price:st.amount;
-const due=m=>{const t=total();return m&&m.discount&&st.mode==='plan'?Math.round(t*(100-m.discount))/100:t;};
-function sumHTML(edit){
- if(st.mode==='plan')return '<div class="card-h"><p>Your order</p>'+(edit?'<button data-go="plans">Change plan</button>':'')+'</div>'
-  +'<div class="kv"><span>Plan</span><b>'+st.plan.name+'</b></div><div class="kv"><span>Length</span><b>'+st.plan.days+' days, until '+fmtDate(endDate(st.plan.days))+'</b></div><div class="kv tot"><span>Total</span><b>'+money(total())+'</b></div>';
- return '<div class="card-h"><p>Your order</p>'+(edit?'<button data-go="wallet">Change amount</button>':'')+'</div><div class="kv"><span>Wallet top-up</span><b>Added to your balance</b></div><div class="kv tot"><span>Total</span><b>'+money(total())+'</b></div>';}
-function fillConfirm(){const m=st.method,d=due(m);
- $('#cfAmt').innerHTML=(d!==total()?'<span class="was">'+money(total())+'</span>':'')+money(d);
- $('#cfFor').textContent=st.mode==='plan'?st.plan.name+', '+st.plan.days+' days'+(d!==total()?', 10% off with crypto':''):'Wallet top-up';
- const b=$('#cfBtn');b.className='btn xb paybtn '+m.cls;b.disabled=false;
- b.innerHTML=m.id==='crypto'?'<span>Pay '+money(d)+' with crypto</span>':'<span>Pay with</span><span class="mk" style="--mh:22px">'+m.svg+'</span>';
- $('#proc').classList.remove('on');}
-$('#cfBtn').onclick=()=>pay();
-function pay(){go('confirm',true);fillConfirm();$('#cfBtn').disabled=true;$('#proc').classList.add('on');
- setTimeout(()=>{st.tries++;if(st.fail&&st.tries<2)go('failed');else go('success');},1800);}
-function fillFailed(){const m=st.method;$('#flWhy').textContent=m.label+" didn't approve the payment, so you weren't charged. Your "+(st.mode==='plan'?'plan choice is':'top-up is')+' saved.';$('#flSum').innerHTML=sumHTML(false);$('#flRetry').textContent='Try '+m.label+' again';}
-$('#flRetry').onclick=()=>pay();
-function fillSuccess(){const d=due(st.method);
- if(st.mode==='plan'){$('#okP').textContent='Your '+st.plan.name+' plan is active. Everything is unlocked.';
-  $('#okSum').innerHTML='<div class="kv"><span>Active until</span><b>'+fmtDate(endDate(st.plan.days))+'</b></div><div class="kv"><span>Paid</span><b>'+money(d)+' with '+st.method.label+'</b></div>'+(st.email?'<div class="kv"><span>Receipt sent to</span><b>'+st.email+'</b></div>':'');
-  $('#toastT').textContent=st.plan.name+' active until '+fmtDate(endDate(st.plan.days));}
- else{$('#okP').textContent='Your wallet was topped up.';$('#okSum').innerHTML='<div class="kv"><span>Added</span><b>'+money(d)+' with '+st.method.label+'</b></div>'+(st.email?'<div class="kv"><span>Receipt sent to</span><b>'+st.email+'</b></div>':'');$('#toastT').textContent=money(d)+' added to your wallet';}
- $('#okMf').style.display='';$('#toast').classList.remove('on');}
-$('#watch').onclick=()=>{$('#okMf').style.display='none';$('#toast').classList.add('on');setTimeout(()=>$('#toast').classList.remove('on'),4000);};
-$('#emailForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#email').value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);$('#emailField').classList.toggle('bad',!ok);if(!ok){$('#email').focus();return;}st.email=v;go('plans');});
-$('#email').addEventListener('input',()=>$('#emailField').classList.remove('bad'));
-let checking=false;
-$('#paidBtn').onclick=()=>{if(checking)return;checking=true;const b=$('#paidBtn');b.innerHTML='<span class="spin"></span><span>Checking</span>';$('#paidNote').classList.remove('on');setTimeout(()=>{checking=false;b.innerHTML='<span>Already paid</span>';$('#paidNote').classList.add('on');},1600);};
-$('#trailers').onclick=()=>alert('Opens the trailers section (open to expired users in the web player).');
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return;}
- if(e.target.closest('[data-chat]')){e.preventDefault();alert('Opens the support chat (Freshchat) with the plan and payment method attached.');return;}
- if(e.target.closest('[data-signout]')){e.preventDefault();if(confirm('Sign out of '+B.name+'?'))go('expired');}});
-$('#payBack').onclick=()=>go(st.mode==='plan'?'plans':'wallet');
-const order=['expired','email','plans','wallet','pay','confirm','failed','success'];
-function go(id,keep){if(location.hash!=='#'+id)history.replaceState(null,'',location.pathname+location.search+'#'+id);render(id,keep);}
-function render(id,keep){if(!order.includes(id))id='expired';$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
- if(id==='pay'){$('#sum').innerHTML=sumHTML(true);$('#payBack span').textContent=st.mode==='plan'?'Plans':'Wallet';}
- if(id==='confirm'&&!keep)fillConfirm();if(id==='failed')fillFailed();if(id==='success')fillSuccess();
- $('.chat').style.display=(id==='expired'||id==='success'||id==='failed')?'':'none';window.scrollTo(0,0);}
-window.__go=go;
-const dm=$('#devM');
-$$('.scr').forEach(s=>{const a=document.createElement('a');a.href='#'+s.id.slice(2);a.textContent=s.dataset.label;a.onclick=e=>{e.preventDefault();$('#dev').classList.remove('open');go(s.id.slice(2));};dm.appendChild(a);});
-const lb=document.createElement('label');lb.innerHTML='<input type="checkbox" id="simFail"> Simulate a failed payment';dm.appendChild(lb);
-$('#simFail').checked=st.fail;$('#simFail').onchange=e=>{st.fail=e.target.checked;st.tries=0;};
-$('#devBtn').onclick=()=>$('#dev').classList.toggle('open');
-const v1=document.createElement('a');v1.href='v1/';v1.textContent='Open v1 (marketing-site style)';v1.style.cssText='border-top:1px solid #ffffff1a;margin-top:6px;color:#a3a3a5';dm.appendChild(v1);
-render(location.hash.slice(1)||'expired');window.addEventListener('hashchange',()=>render(location.hash.slice(1)));
-})();
+const B = window.BRAND, $ = s => document.querySelector(s);
+const P = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  star:'<path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
+  monitor:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 3v18M16.5 3v18M3 8h4.5M3 12h18M3 16h4.5M16.5 8H21M16.5 16H21"/>',
+  spark:'<path d="M10 3l1.8 4.7L16.5 9.5l-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  play:'<path fill="currentColor" stroke="none" d="M7 4.5v15l12.5-7.5z"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>', up:'<path d="m18 15-6-6-6 6"/>',
+  msg:'<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  card:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+  shield:'<path d="M12 21.5s8-3.8 8-9.8V5.5L12 2.5l-8 3v6.2c0 6 8 9.8 8 9.8z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+  warn:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h.01M3 10h18"/>',
+  gauge:'<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  swap:'<path d="M7 16H3v4M3 16l5 5M17 8h4V4M21 8l-5-5"/><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/>'
+};
+const ic = (n, c='') => '<svg class="i '+c+'" viewBox="0 0 24 24">'+P[n]+'</svg>';
+const money = v => B.currency + v.toFixed(2);
+const perDay = p => B.currency + (Math.floor(p.price / p.days * 100) / 100).toFixed(2) + ' a day';
+const q = new URLSearchParams(location.search);
+const S = { plan: B.defaultPlan, method: B.methods.find(m=>m.id==='moonpay'), cryptoOpen:false, promoOpen:false, hasUnfinished: q.get('unfinished')==='1', fail: q.get('fail')==='1', paidFound: q.get('paid')==='1' };
+const plan = () => B.plans.find(p => p.id === S.plan);
+const until = () => { const d = new Date(2026, 11, 17); d.setDate(d.getDate() + plan().days); return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
+let timer;
+
+function rail(active){
+  const n = (k, lock, on) => '<button class="nav'+(on?' on':'')+'" onclick="go(\''+(lock?'locked':'home')+'\')" aria-label="'+k+'">'+ic(k)+(lock?ic('lock','lk'):'')+'</button>';
+  return '<aside class="rail"><div class="logo"><img src="'+B.logo+'" alt="'+B.name+'"></div>'+
+   '<div class="av">'+ic('user')+'</div>'+n('search',1)+n('home',0,active==='home')+n('star',1)+n('monitor',1)+n('film',1)+n('spark',0)+
+   '<div class="sp"></div><img class="app-ic" src="'+B.appIcon+'" alt="'+B.appName+'"><hr>'+
+   '<button class="nav'+(active==='set'?' on':'')+'" onclick="go(\'billing\')" aria-label="Settings">'+ic('gear')+'</button><div class="clock">18:18</div></aside>';
+}
+const chat = '<button class="chat" aria-label="Chat with support">'+ic('msg')+'</button>';
+const mtop = '<div class="mtop"><img src="'+B.logo+'" alt="'+B.name+'"><span class="pill info">'+ic('lock')+'No active plan</span></div>';
+
+function plansHTML(){
+  return '<div class="plans '+B.cardShape+'" role="radiogroup" aria-label="Plans">'+B.plans.map(p =>
+    '<button class="plan'+(p.id===S.plan?' sel':'')+'" role="radio" aria-checked="'+(p.id===S.plan)+'" onclick="pick(\''+p.id+'\')">'+
+    (p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<span class="rad">'+ic('check')+'</span>'+
+    '<div class="d">'+p.days+'</div><div class="u">days</div><div class="p">'+money(p.price)+'</div><div class="pd">'+perDay(p)+'</div></button>').join('')+'</div>';
+}
+function homeHTML(){
+  return '<div class="app">'+rail('home')+'<main class="main">'+mtop+'<section class="home"><div class="col">'+
+   '<span class="pill info">'+ic('lock')+'No active plan</span>'+
+   '<h1>You don\'t have an active<br>subscription yet.</h1>'+
+   '<p class="lead">Renew to watch movies, shows and live TV again. Meanwhile, trailers are free to watch.</p>'+
+   plansHTML()+
+   '<div class="cta"><button class="btn pri big" onclick="renew()">Renew '+plan().label.toLowerCase()+' for '+money(plan().price)+'</button></div>'+
+   '<div class="trust">'+ic('shield')+'Secure payment page. Your plan turns on as soon as the payment arrives.</div>'+
+   '<div class="row2"><button class="btn sec" onclick="go(\'checking\')">'+ic('check')+'Already paid</button><button class="btn out">'+ic('play')+'Watch trailers</button></div>'+
+   '<a class="more" href="#" onclick="go(\'billing\');return false">Custom days and wallet top up are in Billing</a>'+
+   '</div></section></main></div>'+chat;
+}
+function modal(inner){ return homeHTML() + '<div class="ov"><div class="modal" role="dialog" aria-modal="true">'+inner+'</div></div>'; }
+
+const screens = {
+  home: { name:'Expired home: pick a plan and renew', html: homeHTML },
+  locked: { name:'Locked section (Live, VOD, My List)', html: () => modal(
+    '<h3>No active subscription</h3><p>Renew your subscription to watch Live TV, VOD and My List again.</p><div class="stack">'+
+    '<button class="btn pri" onclick="go(\'home\')">Renew</button><button class="btn sec" onclick="go(\'checking\')">'+ic('check')+'Already paid</button><button class="btn out" onclick="go(\'home\')">Close</button></div>') },
+  unfinished: { name:'Unfinished payment found on Renew', html: () => modal(
+    '<div class="ic" style="background:var(--accent-soft);color:var(--accent-text)">'+ic('clock')+'</div>'+
+    '<h3>You have an unfinished payment</h3><p>'+B.unfinished.plan+' for '+money(B.unfinished.price)+', started '+B.unfinished.started+'. Finish it, or cancel it and start a new one.</p>'+
+    '<div class="note">'+ic('warn')+'Coins that arrive after you cancel are added to your wallet balance.</div><div class="stack">'+
+    '<button class="btn pri" onclick="S.plan=\'30\';go(\'waiting\')">Resume that payment</button>'+
+    '<button class="btn sec" onclick="S.hasUnfinished=false;go(\'pay\')">Cancel it and pay '+money(plan().price)+' for '+plan().label.toLowerCase()+'</button>'+
+    '<button class="btn out" onclick="go(\'home\')">Close</button></div>') },
+  pay: { name:'How do you want to pay (step 1)', html: () => payFrame(1, methodsHTML()) },
+  waiting: { name:'Finish paying, auto-check running (step 2)', html: () => payFrame(2,
+    '<div class="center"><div class="bigic" style="background:var(--accent-soft);color:var(--accent-text)">'+ic('ext')+'</div>'+
+    '<h2>Finish paying in the new tab</h2><p>We opened the secure payment page for '+money(plan().price)+' with '+S.method.label+'. Complete it there, then come back to this tab.</p>'+
+    '<div class="status"><span class="dot"></span><div><b>Waiting for your payment</b><span>This page updates by itself when the payment arrives. No need to refresh.</span></div></div>'+
+    '<div class="stack"><button class="btn sec" onclick="go(\'waiting\')">'+ic('ext')+'Open the payment page again</button><button class="btn out" onclick="go(\'pay\')">Pay another way</button></div>'+
+    '<div class="small">Problem paying? <a href="#">Chat with us</a></div></div>') },
+  checking: { name:'Already paid: automatic payment check', html: () => modal(
+    '<div class="spin"></div><h3>Checking for your payment</h3><p>Looking for payments on your account. This takes a few seconds.</p>'+
+    '<div class="stack"><button class="btn out" onclick="go(\'home\')">Cancel</button></div>') },
+  notfound: { name:'Already paid: no payment found yet', html: () => modal(
+    '<div class="ic" style="background:var(--warn-soft);color:var(--warn)">'+ic('clock')+'</div>'+
+    '<h3>No payment found yet</h3><p>If you just paid, it can still be on its way. We keep checking while this page is open and unlock everything as soon as it arrives.</p>'+
+    '<div class="live"><span class="dot"></span>Still checking automatically</div><div class="stack">'+
+    '<button class="btn pri">'+ic('msg')+'Chat with support</button><button class="btn sec" onclick="go(\'home\')">Choose a plan</button><button class="btn out" onclick="go(\'home\')">Close</button></div>') },
+  done: { name:'Payment received, plan active (step 3)', html: () => payFrame(3,
+    '<div class="center"><div class="bigic" style="background:var(--ok-soft);color:var(--ok)">'+ic('check')+'</div>'+
+    '<h2>Payment received. You can watch again.</h2><p>Live TV, movies, shows and My List are unlocked on all your devices.</p>'+
+    '<div class="receipt"><span class="k">Plan</span><span class="v">'+plan().label+'</span><span class="k">Paid</span><span class="v">'+money(plan().price)+'</span><span class="k">Active until</span><span class="v">'+until()+'</span></div>'+
+    '<div class="stack"><button class="btn pri big" onclick="go(\'home\')">'+ic('play')+'Start watching</button></div>'+
+    '<div class="small">Your receipt is in Settings, Billing, Payments.</div></div>', true) },
+  failed: { name:'Payment failed: try again, another way, or chat', html: () => payFrame(2,
+    '<div class="center"><div class="bigic" style="background:var(--danger-soft);color:var(--danger)">'+ic('x')+'</div>'+
+    '<h2>Your payment didn\'t go through</h2><p>The payment page didn\'t complete '+money(plan().price)+' for '+plan().label.toLowerCase()+', so your plan isn\'t active yet. Pick what to do next.</p>'+
+    '<div class="stack">'+
+    '<button class="opt pri" onclick="go(\'waiting\')"><span class="oi">'+ic('refresh')+'</span><span class="t"><b>Try again</b><small>'+S.method.label+'</small></span>'+ic('right')+'</button>'+
+    '<button class="opt" onclick="go(\'pay\')"><span class="oi">'+ic('swap')+'</span><span class="t"><b>Pay another way</b><small>Apple Pay, Google Pay, CashApp, another card or crypto</small></span>'+ic('right')+'</button>'+
+    '<button class="opt"><span class="oi">'+ic('msg')+'</span><span class="t"><b>Get a payment link in chat</b><small>Our support team sends you a link to pay</small></span>'+ic('right')+'</button>'+
+    '</div></div>', false, true) },
+  billing: { name:'Billing (expired): renew card on top', html: billingHTML }
+};
+const order = ['home','locked','unfinished','pay','waiting','checking','notfound','done','failed','billing'];
+
+function methodsHTML(){
+  const row = m => '<button class="m" onclick="choose(\''+m.id+'\')"><span class="mi">'+(m.icon==='card'?ic('card'):'<img src="'+m.icon+'" alt="">')+'</span><span class="t"><div>'+m.label+'</div><small>Secure payment page</small></span>'+ic('right','ch')+'</button>';
+  const main = B.methods.filter(m=>m.group==='main'), cr = B.methods.filter(m=>m.group==='crypto');
+  return '<h2>How do you want to pay '+money(plan().price)+'?</h2><div class="sub">Each option opens a secure payment page in a new tab.</div>'+
+   '<div>'+main.map(row).join('')+'</div>'+
+   '<div class="cx"><button class="m" onclick="S.cryptoOpen=!S.cryptoOpen;render()" aria-expanded="'+S.cryptoOpen+'"><span class="icons">'+cr.slice(0,3).map(m=>'<img src="'+m.icon+'" alt="">').join('')+'</span><span class="t"><div>Pay with crypto</div><small>'+cr.map(m=>m.label).slice(0,3).join(', ')+' and '+(cr.length-3)+' more</small></span>'+ic(S.cryptoOpen?'up':'down','ch')+'</button>'+
+   (S.cryptoOpen?'<div class="list">'+cr.map(row).join('')+'</div>':'')+'</div>';
+}
+function payFrame(step, body, done, failed){
+  const st = (n, label) => { const cls = n<step||done ? 'dn' : (n===step ? (failed?'x':'on') : ''); const mark = cls==='dn'?ic('check'):(cls==='x'?ic('x'):n); return '<div class="step '+cls+'"><b>'+mark+'</b>'+label+'</div>'; };
+  return '<div class="pay"><div class="top"><button onclick="go(\'home\')" aria-label="Back">'+ic('left')+'</button>Finish your payment</div>'+
+   '<div class="frame"><aside class="side"><div class="steps">'+st(1,'Method')+st(2,'Pay')+st(3,'Done')+'</div>'+
+   '<div class="sum"><div class="k">Plan</div><div class="plname"><span>'+plan().label+'</span>'+(step===1?'<a href="#" onclick="go(\'home\');return false">Change</a>':'')+'</div>'+
+   '<div class="k">Plan total</div><div class="tot">'+money(plan().price)+'</div>'+
+   (step===1?'<div class="promo">'+(S.promoOpen?'<label class="muted" for="pc">Promo code</label><div class="f"><input id="pc" autocomplete="off"><button class="btn out">Apply</button></div>':'<a href="#" onclick="S.promoOpen=true;render();return false">Have a promo code?</a>')+'</div>':'')+
+   '</div></aside><section class="body">'+body+'</section></div></div>'+chat;
+}
+function billingHTML(){
+  const rows = B.plans.map(p => '<div class="prow'+(p.id===S.plan?' sel':'')+'"><div><div class="n">'+p.label+(p.tag?'<span class="pill info">'+p.tag+'</span>':'')+'</div><div class="pp">'+money(p.price)+', '+perDay(p)+'</div></div>'+
+    '<button class="btn dis" title="Wallet balance is '+B.currency+'0.00">Use wallet</button><button class="btn '+(p.id===S.plan?'pri':'sec')+'" onclick="pick(\''+p.id+'\',1)">Renew</button></div>').join('');
+  const a = (i,l,on) => '<a href="#" class="'+(on?'on':'')+'">'+ic(i)+l+'</a>';
+  return '<div class="app">'+rail('set')+'<main class="main"><div class="set"><nav class="subnav"><div class="k">SETTINGS</div><div class="q">?</div>'+a('gear','General')+a('user','Account')+a('card','Billing',1)+a('gauge','Diagnostics')+'<a href="#" class="lo">'+ic('logout')+'Log Out</a></nav>'+
+   '<section class="bill">'+mtop+'<h1>Billing</h1><div class="hsub">Your plan, payments and renewals.</div><div class="cols"><div>'+
+   '<div class="card hero"><div class="k">YOUR PLAN</div><div class="ttl">No active subscription <span class="pill bad">Ended</span></div><div class="muted" style="font-size:12px;margin-bottom:12px">Pick a plan and pay once. Your plan turns on as soon as the payment arrives.</div>'+rows+'</div>'+
+   '<div class="card cust"><div><h4>Custom days</h4><div class="muted" style="font-size:11.5px">Use your wallet balance for any number of days</div></div>'+ic('down','faint')+'</div></div>'+
+   '<div><div class="card"><div class="wal"><div><div class="k">WALLET</div><div class="amt">'+B.currency+'0.00</div></div><button class="btn pri">Top up</button></div>'+
+   '<div class="tg"><div><h4>Auto-renew from wallet</h4><div class="muted" style="font-size:11px">Off, you renew by hand.</div></div><span class="sw"></span></div></div>'+
+   '<div class="card"><h4>Payments</h4><div class="muted" style="font-size:11.5px;margin-top:6px">No payments yet.</div></div>'+
+   '<div class="card"><h4>Wallet history</h4><div class="muted" style="font-size:11.5px;margin-top:6px">No wallet activity yet.</div></div></div>'+
+   '</div></section></div></main></div>'+chat;
+}
+
+let cur = q.get('s') || 'home';
+function render(){ clearTimeout(timer); $('#root').innerHTML = screens[cur].html(); document.title = 'Renew v3: ' + screens[cur].name;
+  if (!q.get('s') || q.get('auto')) {
+    if (cur==='checking') timer = setTimeout(()=>go(S.paidFound?'done':'notfound'), 2600);
+    if (cur==='waiting') timer = setTimeout(()=>go(S.fail?'failed':'done'), 6000);
+  } }
+function go(s){ cur = s; render(); window.scrollTo(0,0); $('#picker').classList.remove('open'); }
+function pick(id, toPay){ S.plan = id; toPay ? renew() : render(); }
+function renew(){ go(S.hasUnfinished ? 'unfinished' : 'pay'); }
+function choose(id){ S.method = B.methods.find(m=>m.id===id); go('waiting'); }
+$('#menu').innerHTML = order.map((k,i)=>'<button onclick="go(\''+k+'\')">'+(i+1)+'. '+screens[k].name+'</button>').join('')+
+  '<hr><button onclick="S.hasUnfinished=!S.hasUnfinished;go(\'home\')">Toggle: has unfinished payment</button><button onclick="S.fail=!S.fail;this.textContent=\'Toggle: next payment fails (\'+(S.fail?\'on\':\'off\')+\')\'">Toggle: next payment fails (off)</button><button onclick="S.paidFound=!S.paidFound">Toggle: Already paid finds payment</button>';
+if (q.get('clean')) document.body.classList.add('clean');
+if (q.get('crypto')) S.cryptoOpen = true;
+render();
 </script>
 </body>
 </html>

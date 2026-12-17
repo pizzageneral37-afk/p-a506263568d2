@@ -1,0 +1,17 @@
+/* Brand tokens. Strimplay base values sampled from the live player (Dec 17, 2026). */
+:root{
+  --bg:#0b0d11; --surface:#14171d; --surface-2:#1e232b; --surface-3:#262c36; --line:#1e232b;
+  --text:#f2f4f7; --muted:#a0a8b4; --faint:#6b717c;
+  --accent:#2f6feb; --accent-hover:#3d7bf2; --accent-text:#7ab0ff; --accent-soft:#1f2a3b; --accent-line:#3e5475;
+  --danger:#f87171; --danger-soft:#342429; --warn:#fbbf24; --warn-soft:#302b1e; --ok:#20bf5b; --ok-soft:#16301f;
+  --overlay:rgba(2,2,3,.78);
+  --font:"Noto Sans", system-ui, sans-serif;
+  --r-btn:8px; --r-card:10px; --r-modal:12px; --r-plan:12px;
+}
+/* OTG plan card shape: "tile" */
+.plans.tile{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.plans.tile .plan{border-radius:var(--r-plan);padding:18px 14px 14px;text-align:left}
+.plans.tile .plan .d{font-size:28px;font-weight:800;line-height:1}
+/* Alternative shape other brands can use: "strip" */
+.plans.strip{display:flex;flex-direction:column;gap:8px}
+.plans.strip .plan{display:grid;grid-template-columns:1fr auto;border-radius:var(--r-btn);padding:12px 14px}
