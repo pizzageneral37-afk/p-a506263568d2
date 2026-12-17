@@ -1,39 +1,41 @@
-/* OTG brand tokens, taken from the live onthego.cc stylesheet (Dec 17, 2026) */
-@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/BricolageGrotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* OTG web player tokens, read from the live player bundle (bingebox.me/assets/index-D41bcVzU.css) and computed styles, Dec 17, 2026 */
 @font-face{font-family:"Wix Madefor Display";src:url(../fonts/WixMadeforDisplay.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{
-  --bg:#0b0a0a;          /* site + web player background */
-  --surface:#151414;     /* site card */
-  --surface-2:#20201e;
-  --line:#3a3330;
-  --muted:#a39a91;       /* lifted from site #8a8178 for AA contrast on --bg */
-  --text:#fbf8f2;
-  --accent:#ff5a13;
-  --accent-2:#dd1545;
+  --page:#0f0d0d;          /* body */
+  --black:#010101;         /* custom-black / auth column */
+  --block:#151414;         /* bg-block-bg (account card) */
+  --block-2:#20201e;       /* bg-block-light-bg */
+  --item:#121212;          /* bg-item-bg */
+  --input:#ffffff0f;       /* bg-input-bg */
+  --input-line:#ffffff1a;  /* border-input-border */
+  --btn2:#ffffff1a;        /* secondary button (Edit profiles) */
+  --btn2-line:#ffffff26;
+  --menu-btn:#151216a3;    /* bg-menu-button-bg */
+  --gray:#999999;          /* text-gray-text */
+  --gray-2:#a3a3a5;        /* text-second-gray-text */
+  --white-60:#ffffff99;
+  --primary:#ff5a13;
   --grad:linear-gradient(93.86deg,#ff5a13 3.97%,#dd1545 100.28%);
-  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-body:"Wix Madefor Display",system-ui,sans-serif;
-  --r-card:14px;
-  --r-btn:10px;
-  --ok:#2fbf71;
+  --filter:#010101cc;      /* bg-auth-filter */
+  --modal-filter:#121313cc;/* bg-modal-filter */
+  --font:"Wix Madefor Display",sans-serif;
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:24px;
+  --ok:#22c55e;            /* green-500 */
 }
-/* OTG package card shape: a horizontal strip with a 12-month ruler that fills to the plan length */
-.plans.strip{display:flex;flex-direction:column;gap:14px}
-.strip .plan{position:relative;display:block;padding:16px 16px 14px;border-radius:var(--r-card);background:var(--surface);border:1.5px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
-.strip .plan:hover{border-color:#5a4f49}
+/* OTG package card: player block card with a 12-month progress ruler */
+.plans.strip{display:flex;flex-direction:column;gap:12px}
+.strip .plan{position:relative;display:block;padding:14px 16px;border-radius:var(--r-lg);background:var(--block);border:1px solid transparent;cursor:pointer;text-align:left}
+.strip .plan:hover{background:#1a1919}
+.strip .plan.sel{border-color:var(--primary)}
 .strip .plan input{position:absolute;opacity:0;pointer-events:none}
-.strip .plan.sel{border-color:var(--accent);background:#1d1412}
-.strip .plan:has(input:focus-visible){outline:3px solid #ffb48c;outline-offset:3px}
+.strip .plan:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
 .strip .pl-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.strip .p-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.2}
-.strip .p-price{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.strip .p-sub{margin-top:4px;color:var(--muted);font-size:14px;font-family:var(--font-body)}
-.strip .p-sub>span{white-space:nowrap}
-.strip .p-tag{position:absolute;top:-10px;left:14px;display:inline-block;padding:3px 9px;border-radius:999px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;line-height:1.2}
-.strip .p-save{color:#ffb48c;font-weight:700}
-.strip .p-bar{position:relative;height:8px;margin-top:12px;border-radius:4px;background:#2a2624;overflow:hidden}
+.strip .p-name{font-weight:600;font-size:16px;color:#fff}
+.strip .p-price{font-weight:600;font-size:20px;color:#fff;white-space:nowrap}
+.strip .p-sub{margin-top:2px;font-size:12px;color:var(--white-60)}
+.strip .p-save{color:var(--primary);font-weight:600}
+.strip .p-tag{position:absolute;top:-9px;left:12px;padding:2px 8px;border-radius:var(--r-sm);background:var(--grad);color:#fff;font-size:11px;font-weight:600;line-height:1.4}
+.strip .p-bar{position:relative;height:4px;margin-top:12px;border-radius:2px;background:#ffffff1f;overflow:hidden}
 .strip .p-bar i{position:absolute;top:0;bottom:0;left:0;background:var(--grad)}
-.strip .p-bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--surface)}
-.strip .plan.sel .p-bar b{background:#1d1412}
-.strip .plan:not(.sel) .p-bar i{filter:saturate(.35) brightness(.75)}
-.strip .p-radio{position:absolute;top:15px;right:16px;display:none}
+.strip .p-bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--block)}
+.strip .plan:not(.sel) .p-bar i{opacity:.45}
