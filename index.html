@@ -385,7 +385,7 @@ B.plans.forEach(p=>{
    + (p.tag?'<span class="p-tag">'+p.tag+'</span>':'')
    + '<div class="pl-row"><span class="p-name">'+p.name+'</span><span class="p-price">'+money(p.price)+'</span></div>'
    + '<div class="pl-row p-sub"><span>'+p.days+' days'+(p.save?' <span class="p-save">Save '+p.save+'%</span>':'')+'</span>'+(p.note?'<span>'+p.note+'</span>':'')+'</div>'
-   + '<div class="p-bar" aria-hidden="true"><i style="--w:'+(p.days/365*100).toFixed(2)+'%"></i></div>';
+   + '<div class="p-bar" aria-hidden="true"><i style="width:'+(p.days/365*100).toFixed(2)+'%"></i>'+Array.from({length:11},(_,k)=>'<b style="left:calc('+((k+1)*100/12).toFixed(3)+'% - 1px)"></b>').join('')+'</div>';
   l.querySelector('input').addEventListener('change',()=>{ st.plan=p; st.mode='plan'; markPlan(); });
   plansEl.appendChild(l);
 });
